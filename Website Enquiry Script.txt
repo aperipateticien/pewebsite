@@ -1,0 +1,30 @@
+function doPost(e) {
+
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+
+  var data = JSON.parse(e.postData.contents);
+
+  sheet.appendRow([
+    data.name,
+    data.company,
+    data.email,
+    data.mobile,
+    data.product,
+    data.message,
+    new Date()
+  ]);
+
+  MailApp.sendEmail(
+    "pkjm.unitrade@gmail.com",
+    "New Website Enquiry",
+    "Name: " + data.name +
+    "\nCompany: " + data.company +
+    "\nEmail: " + data.email +
+    "\nMobile: " + data.mobile +
+    "\nProduct: " + data.product +
+    "\nMessage: " + data.message
+  );
+
+  return ContentService
+    .createTextOutput("Success");
+}
